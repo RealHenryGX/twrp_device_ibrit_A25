@@ -71,12 +71,12 @@ BOARD_SYSTEMIMAGE_PARTITION_TYPE := ext4
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_COPY_OUT_VENDOR := vendor
-# A25 mmcblk0p32 is 6,967,128 KiB (7,134,339,072 bytes). Keep the
-# dynamic group 4 MiB below the physical super partition for LP metadata.
+# A25 lpdump reports a 2 MiB LP metadata reservation in mmcblk0p32.
+# The physical super partition is 6,967,128 KiB (7,134,339,072 bytes).
 BOARD_SUPER_PARTITION_SIZE := 7134339072
 BOARD_SUPER_PARTITION_GROUPS := ibrit_dynamic_partitions
 BOARD_IBRIT_DYNAMIC_PARTITIONS_PARTITION_LIST := system system_ext vendor product
-BOARD_IBRIT_DYNAMIC_PARTITIONS_SIZE := 7130144768
+BOARD_IBRIT_DYNAMIC_PARTITIONS_SIZE := 7132241920
 
 # Platform
 TARGET_BOARD_PLATFORM := mt6765
