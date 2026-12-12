@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 SCALE = Decimal("0.8")  # 1080 virtual pixels -> 864 for a 384x854 panel.
 NUMBER = re.compile(r"(?<![A-Za-z0-9_.])[+-]?\d+(?:\.\d+)?(?![A-Za-z0-9_.])")
 TAG = re.compile(r"<([A-Za-z_][A-Za-z0-9_.:-]*)([^<>]*?)>")
-ATTRIBUTE = re.compile(r"(\b(?:x|w|width|dx|dw|name|value)\s*=\s*)(['\"])(.*?)\2")
+ATTRIBUTE = re.compile(r"(\b(?:x|w|width|dx|dw|name|value|size)\s*=\s*)(['\"])(.*?)\2")
 VARIABLE = re.compile(r"%([A-Za-z_][A-Za-z0-9_]*)%")
 VARIABLE_TAG = re.compile(r"<variable\b([^<>]*?)/?>")
 ATTRIBUTE_VALUE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(['\"])(.*?)\2")
@@ -73,6 +73,8 @@ def transform_file(path: Path, horizontal_variables: set[str]) -> bool:
             if tag_name == "keysize":
                 return attr_match.group(0)
             if key in ("x", "w", "width", "dx", "dw"):
+                value = scale_numbers(value)
+            elif tag_name == "font" and key == "size":
                 value = scale_numbers(value)
             elif tag_name == "variable" and key == "value":
                 name_match = re.search(r"\bname\s*=\s*(['\"])(.*?)\1", attributes)
